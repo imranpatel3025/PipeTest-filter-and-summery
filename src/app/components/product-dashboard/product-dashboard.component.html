@@ -1,0 +1,71 @@
+
+
+
+
+
+
+
+<div class="row mt-4">
+    <div class="col-8">
+        <label for="search">Search Product</label>
+        <input
+            (keyup)="onSearch($event)"
+         type="text" class="form-control rounded-pill" placeholder="Search Product Here...">
+    </div>
+
+    <div class="col-4">
+        <label for="category">Select Category</label>
+        <select
+            (change)="onSelectCategory($event)"
+         class="form-control rounded-pill">
+            <option [value]="undefined">Select</option>
+            <option [value]="option" *ngFor="let option of filterCategory">{{option}}</option>
+        </select>
+    </div>
+</div>
+
+
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-3" *ngFor="let prod of productsData | filter : searchValue : selectCategory ">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="m-0">
+                    {{prod.name}}
+                </h3>
+                <span class="badge badge-success p-2">
+                    {{prod.rating}}
+                </span>
+            </div>
+            <div class="card-body imgBody">
+                <img [src]="prod.images" alt="">
+                <p class="p-2">
+                    {{prod.description}}
+                <br>
+                <strong>
+                   Price: {{prod.price | currency : "INR"}}
+                </strong>
+                </p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button class="btn btn-sm btn-primary">
+                 Edit
+                </button>
+                <button class="btn btn-sm btn-danger">
+                   Remove
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+       <strong class="">
+         {{description}}
+       </strong>
+    </div>
+</div>
+
+
+
