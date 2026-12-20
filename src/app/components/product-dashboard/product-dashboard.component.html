@@ -42,18 +42,20 @@
                 <p class="p-2">
                     {{prod.description}}
                 <br>
-                <strong>
-                   Price: {{prod.price | currency : "INR"}}
-                </strong>
+                
                 </p>
             </div>
             <div class="card-footer d-flex justify-content-between">
+                <strong>
+                   Price: {{prod.price | currency : "INR"}} <br>
+                   <small>
+                    <del>{{prod.original_price | currency : "INR"}}</del>
+                   </small>
+                </strong>
                 <button class="btn btn-sm btn-primary">
-                 Edit
+                Add To Cart
                 </button>
-                <button class="btn btn-sm btn-danger">
-                   Remove
-                </button>
+              
             </div>
         </div>
     </div>
